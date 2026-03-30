@@ -3,12 +3,21 @@ import type {
   AdminOverview,
   CommentItem,
   MaterialDetail,
+  MaterialSourceType,
   MaterialSummary,
   Profile
 } from "@/lib/types";
 import { createClient } from "@/lib/supabase/server";
 
-function buildPublicUrl(path: string) {
+function isExternalUrl(path: string) {
+  return /^https?:\/\//i.test(path);
+}
+
+function buildMaterialUrl(path: string) {
+  if (isExternalUrl(path)) {
+    return path;
+  }
+
   const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!baseUrl) {
     return "#";
@@ -36,6 +45,10 @@ export function formatDateTime(value: string) {
 }
 
 export function formatFileSize(size: number) {
+  if (size <= 0) {
+    return "不適用";
+  }
+
   if (size < 1024 * 1024) {
     return `${Math.max(1, Math.round(size / 1024))} KB`;
   }
@@ -74,17 +87,22 @@ function getProfileName(profileRows: Array<{ full_name: string }> | null | undef
   return profileRows?.[0]?.full_name ?? "未命名使用者";
 }
 
+function detectSourceType(path: string): MaterialSourceType {
+  return isExternalUrl(path) ? "link" : "file";
+}
+
 function mapMaterial(row: MaterialRow, commentCount: number): MaterialSummary {
   return {
     id: row.id,
     title: row.title,
     description: row.description,
     category: row.category,
+    sourceType: detectSourceType(row.file_path),
     createdAt: row.created_at,
     fileName: row.file_name,
     filePath: row.file_path,
     fileSize: Number(row.file_size ?? 0),
-    fileUrl: buildPublicUrl(row.file_path),
+    fileUrl: buildMaterialUrl(row.file_path),
     authorName: getProfileName(row.profiles),
     commentCount
   };

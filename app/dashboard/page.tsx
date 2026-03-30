@@ -52,7 +52,7 @@ export default async function DashboardPage() {
             <p className="eyebrow">Dashboard</p>
             <h1 className="dashboard-title">晨光天文教材中心</h1>
             <p className="muted">
-              {profile?.full_name ?? user.email ?? "使用者"}，登入後即可查看教材、下載檔案，並與其他使用者進行留言討論。
+              {profile?.full_name ?? user.email ?? "使用者"}，登入後即可查看教材、開啟連結、下載檔案，並與其他使用者進行留言討論。
             </p>
             {profile?.role === "super_admin" ? <p className="success-text">目前使用最高權限管理者帳號。</p> : null}
           </div>
@@ -63,7 +63,7 @@ export default async function DashboardPage() {
           <article className="info-card">
             <span className="stat-label">教材總數</span>
             <strong>{stats.materialCount}</strong>
-            <p className="muted">目前站內可供下載與討論的教材數量。</p>
+            <p className="muted">目前站內可供瀏覽、下載與討論的教材數量。</p>
           </article>
           <article className="info-card">
             <span className="stat-label">留言總數</span>
@@ -82,7 +82,7 @@ export default async function DashboardPage() {
             <div className="section-heading">
               <div>
                 <p className="eyebrow">Upload</p>
-                <h2>上傳教材</h2>
+                <h2>新增教材</h2>
               </div>
             </div>
             <UploadMaterialForm />
@@ -138,13 +138,13 @@ export default async function DashboardPage() {
                 <p className="muted">{material.description}</p>
                 <div className="material-meta">
                   <span>上傳者：{material.authorName}</span>
-                  <span>檔名：{material.fileName}</span>
-                  <span>大小：{formatFileSize(material.fileSize)}</span>
+                  <span>{material.sourceType === "link" ? "類型：網頁連結" : `檔名：${material.fileName}`}</span>
+                  <span>{material.sourceType === "link" ? `連結：${material.fileUrl}` : `大小：${formatFileSize(material.fileSize)}`}</span>
                   <span>留言數：{material.commentCount}</span>
                 </div>
                 <div className="material-actions">
                   <a className="secondary-button" href={material.fileUrl} target="_blank" rel="noreferrer">
-                    下載教材
+                    {material.sourceType === "link" ? "開啟連結" : "下載教材"}
                   </a>
                   <Link className="primary-button" href={`/materials/${material.id}` as Route}>
                     查看討論
@@ -155,7 +155,7 @@ export default async function DashboardPage() {
           ) : (
             <article className="glass-panel empty-panel">
               <h3>目前還沒有教材</h3>
-              <p className="muted">先上傳第一份教材後，其他登入使用者就能看到教材清單、下載檔案並參與留言討論。</p>
+              <p className="muted">先新增第一份教材或網頁連結後，其他登入使用者就能看到教材清單並參與留言討論。</p>
             </article>
           )}
         </section>

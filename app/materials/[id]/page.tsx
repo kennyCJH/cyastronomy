@@ -10,7 +10,28 @@ function getFileExtension(fileName: string) {
   return parts.length > 1 ? parts.at(-1) ?? "" : "";
 }
 
-function MaterialPreview({ fileName, fileUrl }: { fileName: string; fileUrl: string }) {
+function MaterialPreview({
+  fileName,
+  fileUrl,
+  sourceType
+}: {
+  fileName: string;
+  fileUrl: string;
+  sourceType: "file" | "link";
+}) {
+  if (sourceType === "link") {
+    return (
+      <section className="preview-panel">
+        <p className="eyebrow">Preview</p>
+        <h2>網頁連結</h2>
+        <p className="notice">這份教材是外部網頁連結，請點擊上方按鈕前往查看原始內容。</p>
+        <a className="secondary-button" href={fileUrl} target="_blank" rel="noreferrer">
+          開啟外部連結
+        </a>
+      </section>
+    );
+  }
+
   const extension = getFileExtension(fileName);
 
   if (extension === "pdf") {
@@ -82,18 +103,18 @@ export default async function MaterialDetailPage({
             <div className="detail-meta">
               <span>上傳者：{material.authorName}</span>
               <span>上傳時間：{formatDateTime(material.createdAt)}</span>
-              <span>檔名：{material.fileName}</span>
-              <span>檔案大小：{formatFileSize(material.fileSize)}</span>
+              <span>{material.sourceType === "link" ? "類型：網頁連結" : `檔名：${material.fileName}`}</span>
+              <span>{material.sourceType === "link" ? `連結：${material.fileUrl}` : `檔案大小：${formatFileSize(material.fileSize)}`}</span>
               <span>留言數：{material.comments.length}</span>
             </div>
 
             <div className="material-actions">
               <a className="primary-button" href={material.fileUrl} target="_blank" rel="noreferrer">
-                下載教材
+                {material.sourceType === "link" ? "開啟連結" : "下載教材"}
               </a>
             </div>
 
-            <MaterialPreview fileName={material.fileName} fileUrl={material.fileUrl} />
+            <MaterialPreview fileName={material.fileName} fileUrl={material.fileUrl} sourceType={material.sourceType} />
           </article>
 
           <aside className="glass-panel section-panel">
