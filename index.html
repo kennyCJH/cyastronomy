@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>蘭潭國小 AI 人才方舟計畫</title>
+  <style>
+    :root {
+      --ink: #18202a;
+      --muted: #64717f;
+      --line: #dce7ea;
+      --paper: #f7fbfa;
+      --panel: #ffffff;
+      --navy: #183247;
+      --teal: #087f8c;
+      --green: #4f8a43;
+      --gold: #d18a1f;
+      --rose: #bc566d;
+      --violet: #6b5aa8;
+      --shadow: 0 18px 45px rgba(24, 50, 71, .13);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      line-height: 1.65;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .hero {
+      min-height: 92vh;
+      color: #fff;
+      background: #142633;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      align-items: center;
+      padding: 92px 24px 74px;
+    }
+
+    #starfield {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: .95;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(20, 38, 51, .92), rgba(20, 38, 51, .58) 58%, rgba(20, 38, 51, .82)),
+        radial-gradient(circle at 78% 28%, rgba(209, 138, 31, .25), transparent 34%);
+      pointer-events: none;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      padding: 12px 18px;
+      background: rgba(247, 251, 250, .88);
+      border-bottom: 1px solid rgba(220, 231, 234, .9);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-inner {
+      width: min(1180px, 100%);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand {
+      font-weight: 900;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links a {
+      color: var(--navy);
+      text-decoration: none;
+      border: 1px solid transparent;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      border-color: var(--teal);
+      background: #e8f4f2;
+      color: var(--teal);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: #99e0dc;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0 14px;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      max-width: 760px;
+      color: #d9e9ea;
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 650;
+    }
+
+    .quote {
+      max-width: 780px;
+      border-left: 4px solid var(--gold);
+      padding-left: 18px;
+      color: #f4efe0;
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 850;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, .13);
+      border: 1px solid rgba(255, 255, 255, .36);
+    }
+
+    .mission-console {
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .2);
+      backdrop-filter: blur(18px);
+      padding: 22px;
+      border-radius: 8px;
+    }
+
+    .console-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: #b5f0ec;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .signal {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #80e06a;
+      box-shadow: 0 0 0 8px rgba(128, 224, 106, .12);
+    }
+
+    .orbit {
+      aspect-ratio: 1;
+      position: relative;
+      display: grid;
+      place-items: center;
+      margin: 8px auto 20px;
+      max-width: 360px;
+    }
+
+    .ring {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 50%;
+      inset: var(--inset);
+      animation: spin var(--time) linear infinite;
+    }
+
+    .ring::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--color);
+      top: 20%;
+      right: 12%;
+      box-shadow: 0 0 18px var(--color);
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .core {
+      width: 45%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: #f7fbfa;
+      color: var(--navy);
+      font-weight: 950;
+      box-shadow: 0 0 60px rgba(153, 224, 220, .28);
+    }
+
+    .console-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mini-stat {
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .14);
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .mini-stat b {
+      display: block;
+      font-size: 22px;
+      color: #fff;
+    }
+
+    .mini-stat span { color: #d9e9ea; font-size: 13px; }
+
+    section {
+      padding: 82px 24px;
+    }
+
+    .wrap {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(280px, .42fr);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.14;
+      letter-spacing: 0;
+      color: var(--navy);
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      margin: 12px 0 0;
+    }
+
+    .tagline {
+      background: #e8f4f2;
+      color: #0b6670;
+      border-left: 4px solid var(--teal);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    .ecosystem {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pillar {
+      min-height: 210px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: var(--accent);
+    }
+
+    .pillar .label {
+      color: var(--accent);
+      font-weight: 950;
+      font-size: 24px;
+    }
+
+    .pillar h3 {
+      margin: 10px 0 8px;
+      color: var(--navy);
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .pillar p { margin: 0; color: var(--muted); }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 850;
+    }
+
+    .tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .ark-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, .42fr) minmax(0, .58fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .ark-main {
+      border-radius: 8px;
+      padding: 26px;
+      color: #fff;
+      background: var(--ark-color);
+      box-shadow: var(--shadow);
+      min-height: 360px;
+    }
+
+    .ark-main h3 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.15;
+    }
+
+    .ark-main .ark-purpose {
+      font-size: 20px;
+      font-weight: 850;
+      margin: 0 0 18px;
+      color: rgba(255, 255, 255, .88);
+    }
+
+    .ark-main ul {
+      margin: 18px 0 0;
+      padding-left: 20px;
+    }
+
+    .ark-detail {
+      display: grid;
+      gap: 12px;
+    }
+
+    .detail-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(24, 50, 71, .08);
+    }
+
+    .detail-card h4 {
+      margin: 0 0 7px;
+      color: var(--navy);
+      font-size: 19px;
+    }
+
+    .detail-card p { margin: 0; color: var(--muted); }
+
+    .leaders {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .letter {
+      aspect-ratio: 1 / .9;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+      border-radius: 8px;
+      font-weight: 950;
+      font-size: clamp(22px, 3vw, 42px);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(24, 50, 71, .06);
+    }
+
+    .letter.active {
+      color: #fff;
+      background: var(--leader-color);
+      border-color: var(--leader-color);
+    }
+
+    .leader-panel {
+      display: grid;
+      grid-template-columns: minmax(0, .45fr) minmax(0, .55fr);
+      gap: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .leader-panel h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 30px;
+    }
+
+    .leader-panel p { margin: 0; color: var(--muted); }
+
+    .meter {
+      height: 100%;
+      min-height: 180px;
+      display: grid;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bar {
+      height: 15px;
+      border-radius: 999px;
+      background: #e9eef0;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: var(--value);
+      background: var(--leader-color);
+      border-radius: inherit;
+    }
+
+    .courses {
+      background: #edf6f4;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .course {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(24, 50, 71, .08);
+    }
+
+    .course button {
+      width: 100%;
+      border: 0;
+      background: #fff;
+      color: var(--navy);
+      text-align: left;
+      padding: 18px 18px 14px;
+      font-weight: 950;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .course button span:first-child { font-size: 18px; }
+    .course .mark { color: var(--teal); font-size: 20px; }
+
+    .course-body {
+      display: none;
+      padding: 0 18px 18px;
+      color: var(--muted);
+    }
+
+    .course.open .course-body { display: block; }
+    .course.open button { color: var(--teal); }
+
+    .teacher-data {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .strategy-list,
+    .dashboard {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .strategy {
+      display: grid;
+      grid-template-columns: 116px 1fr;
+      gap: 14px;
+      border-top: 1px solid var(--line);
+      padding: 16px 0;
+    }
+
+    .strategy:first-of-type { border-top: 0; }
+    .strategy b { color: var(--teal); }
+    .strategy p { margin: 0; color: var(--muted); }
+
+    .gauge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .gauge {
+      min-height: 136px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #f9fcfb;
+    }
+
+    .gauge-value {
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 950;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .gauge p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .outcome-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .filter.active {
+      color: #fff;
+      border-color: var(--teal);
+      background: var(--teal);
+    }
+
+    .outcomes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .outcome {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 8px 22px rgba(24, 50, 71, .07);
+    }
+
+    .outcome strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .outcome p { margin: 0; color: var(--muted); }
+
+    .closing {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .closing .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, .62fr) minmax(260px, .38fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .closing h2 { color: #fff; }
+    .closing p {
+      color: #dbe8ea;
+      font-size: 20px;
+    }
+
+    .motto {
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 8px;
+      padding: 22px;
+      background: rgba(255, 255, 255, .07);
+      font-size: 28px;
+      font-weight: 950;
+      line-height: 1.32;
+    }
+
+    @media (max-width: 920px) {
+      .hero-content,
+      .section-head,
+      .ark-layout,
+      .leader-panel,
+      .teacher-data,
+      .closing .wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .ecosystem,
+      .course-grid,
+      .outcomes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .leaders { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .mission-console { max-width: 560px; }
+      .nav-inner { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .nav-links { margin-left: 0; width: 100%; }
+      .hero { padding-top: 132px; }
+    }
+
+    @media (max-width: 620px) {
+      section { padding: 62px 18px; }
+      .hero { padding: 128px 18px 52px; }
+      .ecosystem,
+      .course-grid,
+      .outcomes,
+      .gauge-grid,
+      .console-grid {
+        grid-template-columns: 1fr;
+      }
+      .leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .strategy { grid-template-columns: 1fr; gap: 4px; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="主要導覽">
+    <div class="nav-inner">
+      <div class="brand">蘭潭 AI 人才方舟</div>
+      <div class="nav-links">
+        <a href="#vision">願景</a>
+        <a href="#arks">四大方舟</a>
+        <a href="#leaders">LEADERS</a>
+        <a href="#courses">校本課程</a>
+        <a href="#dashboard">智慧治理</a>
+        <a href="#outcomes">預期成果</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <div>
+        <div class="eyebrow">115 學年度｜正式版 v1.0</div>
+        <h1>蘭潭國小 AI 人才方舟計畫</h1>
+        <p class="subtitle">星耀蘭潭・AI 領航・共創未來人才新圖像</p>
+        <p class="quote">AI 不是取代孩子，而是幫助孩子成為更好的人。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#arks">探索四大方舟</a>
+          <a class="btn secondary" href="#leaders">查看人才圖像</a>
+        </div>
+      </div>
+
+      <aside class="mission-console" aria-label="計畫核心概覽">
+        <div class="console-title">
+          <span>AI × Astronomy × Humanity × Sustainability</span>
+          <span class="signal" aria-hidden="true"></span>
+        </div>
+        <div class="orbit" aria-hidden="true">
+          <div class="ring" style="--inset: 4%; --time: 18s; --color: #99e0dc;"></div>
+          <div class="ring" style="--inset: 17%; --time: 25s; --color: #d18a1f;"></div>
+          <div class="ring" style="--inset: 30%; --time: 33s; --color: #80e06a;"></div>
+          <div class="core">未來人才<br>學習生態系</div>
+        </div>
+        <div class="console-grid">
+          <div class="mini-stat"><b>4</b><span>核心方舟</span></div>
+          <div class="mini-stat"><b>6</b><span>LANTAN AI LEADERS 能力</span></div>
+          <div class="mini-stat"><b>8</b><span>校本基礎課程</span></div>
+          <div class="mini-stat"><b>3</b><span>學生・教師・學校成果面向</span></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="vision">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>讓每一位孩子，都擁有與 AI 共學、共創、共好的能力</h2>
+            <p class="lead">以「蘭天耀星際・潭文創寰宇」為基礎，整合 AI 教育、XR 科技、閱讀素養、天文探索與 SEL 教育，形成蘭潭未來人才學習生態系。</p>
+          </div>
+          <div class="tagline">科技為舟，人文為帆，探索為星。</div>
+        </div>
+
+        <div class="ecosystem">
+          <article class="pillar" style="--accent: var(--teal);">
+            <div class="label">AI</div>
+            <h3>智慧科技</h3>
+            <p>AI 應用與探究，支持自主學習、資料分析、閱讀整合與創新設計。</p>
+          </article>
+          <article class="pillar" style="--accent: var(--gold);">
+            <div class="label">Astronomy</div>
+            <h3>天文探索</h3>
+            <p>以蘭潭天文台與星象廳為核心，培養科學探究精神與宇宙想像力。</p>
+          </article>
+          <article class="pillar" style="--accent: var(--rose);">
+            <div class="label">Humanity</div>
+            <h3>人文溫度</h3>
+            <p>結合閱讀、SEL、表達與領導課程，守住 AI 無法取代的能力。</p>
+          </article>
+          <article class="pillar" style="--accent: var(--green);">
+            <div class="label">Sustainability</div>
+            <h3>永續關懷</h3>
+            <p>從低碳校園、蝴蝶復育到環境公民，讓科技回應真實世界。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="arks" class="courses">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>四大 AI 方舟</h2>
+            <p class="lead">四條航道串連學校既有優勢資源，從學習環境、倫理素養、真實問題解決，到人文能力養成。</p>
+          </div>
+          <div class="tagline">讓孩子不是只會問 AI，而是能用 AI 解決真實問題。</div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="方舟切換">
+          <button class="tab active" data-ark="learning" type="button">AI 學習方舟</button>
+          <button class="tab" data-ark="ethics" type="button">AI 倫理方舟</button>
+          <button class="tab" data-ark="innovation" type="button">AI 創新方舟</button>
+          <button class="tab" data-ark="humanity" type="button">AI 人文方舟</button>
+        </div>
+
+        <div class="ark-layout">
+          <article class="ark-main" id="arkMain"></article>
+          <div class="ark-detail" id="arkDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="leaders">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>LANTAN AI LEADERS</h2>
+            <p class="lead">蘭潭未來 AI 人才六大核心能力，讓學生在智慧科技中看見自我、他人、世界與未來。</p>
+          </div>
+          <div class="tagline">Learning with AI・AI Ethics・New Problem Solving・Teamwork & Empathy・Astronomy & Creativity・Nature & Sustainability</div>
+        </div>
+
+        <div class="leaders" aria-label="六大核心能力">
+          <button class="letter active" data-leader="0" type="button">L</button>
+          <button class="letter" data-leader="1" type="button">A</button>
+          <button class="letter" data-leader="2" type="button">N</button>
+          <button class="letter" data-leader="3" type="button">T</button>
+          <button class="letter" data-leader="4" type="button">A</button>
+          <button class="letter" data-leader="5" type="button">N</button>
+        </div>
+        <article class="leader-panel" id="leaderPanel"></article>
+      </div>
+    </section>
+
+    <section id="courses" class="courses">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>校本課程基礎</h2>
+            <p class="lead">蘭潭國小以「培養全方位的 LEADERS 領導者」為願景，將既有亮點課程轉化為 AI 時代的人才培育基礎。</p>
+          </div>
+          <div class="tagline">閱讀、天文、XR、SEL、永續與國際教育共同成為方舟底盤。</div>
+        </div>
+        <div class="course-grid" id="courseGrid"></div>
+      </div>
+    </section>
+
+    <section id="dashboard">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>教師共備與智慧治理</h2>
+            <p class="lead">建立「AI 共備教師艦隊」與「蘭潭智慧教育儀表板」，讓教學轉型從減量走向增能，讓決策從經驗走向證據。</p>
+          </div>
+          <div class="tagline">AI 行政減量、課程共備、公開授課與數據支持同步推進。</div>
+        </div>
+
+        <div class="teacher-data">
+          <article class="strategy-list">
+            <h3>AI 共備教師艦隊</h3>
+            <div class="strategy">
+              <b>行政減量</b>
+              <p>運用 AI 進行會議摘要、活動企劃、教案生成與家長溝通草稿，降低行政負擔。</p>
+            </div>
+            <div class="strategy">
+              <b>教學共備</b>
+              <p>建立 AI 課程設計、AI 探究教學與 XR 數位共學社群，發展蘭潭特色教材。</p>
+            </div>
+            <div class="strategy">
+              <b>公開授課</b>
+              <p>透過 XR 同步觀課、AI 教學示範與跨校共備，擴散智慧教育影響力。</p>
+            </div>
+          </article>
+
+          <article class="dashboard">
+            <h3>蘭潭智慧教育儀表板</h3>
+            <p class="lead">整合學習歷程、閱讀數據、AI 學習紀錄與平台使用分析。</p>
+            <div class="gauge-grid">
+              <div class="gauge">
+                <div class="gauge-value" data-count="4">0</div>
+                <p>即時學習診斷、適性教學調整、學習弱點分析、教育決策支持。</p>
+              </div>
+              <div class="gauge">
+                <div class="gauge-value" data-count="3">0</div>
+                <p>學生、教師、學校三層成果追蹤。</p>
+              </div>
+              <div class="gauge">
+                <div class="gauge-value" data-count="8">0</div>
+                <p>跨域課程資料匯流，支援校本品牌經營。</p>
+              </div>
+              <div class="gauge">
+                <div class="gauge-value" data-count="115">0</div>
+                <p>學年度啟動，形成可延展的智慧教育基地。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="outcomes">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>預期成果</h2>
+            <p class="lead">成果分為學生、教師、學校三個面向，從個人能力到學校品牌，形成可看見、可累積、可分享的改變。</p>
+          </div>
+          <div class="tagline">用 AI 擴大學習可能，用人文決定教育方向。</div>
+        </div>
+
+        <div class="outcome-filter" aria-label="成果面向篩選">
+          <button class="filter active" data-filter="all" type="button">全部</button>
+          <button class="filter" data-filter="student" type="button">學生面向</button>
+          <button class="filter" data-filter="teacher" type="button">教師面向</button>
+          <button class="filter" data-filter="school" type="button">學校面向</button>
+        </div>
+        <div class="outcomes" id="outcomeGrid"></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <div>
+          <h2>AI 時代真正重要的，是孩子能否保有創造未來的能力</h2>
+          <p>不是只看孩子會不會使用 AI，而是看他們能否保有探索世界的好奇心、關懷他人的溫度、面對未知的勇氣，以及創造未來的能力。</p>
+        </div>
+        <div class="motto">科技為舟<br>人文為帆<br>探索為星</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const arks = {
+      learning: {
+        title: "AI 學習方舟",
+        purpose: "打造智慧學習新環境",
+        color: "#087f8c",
+        intro: "結合 5G XR 數位共學中心、虛擬攝影棚、蘭潭好聲音錄音室、AI 數位平台、天文台與星象廳，建構 AI 智慧學習航道。",
+        points: ["AI 學習小助理", "AI 閱讀探究系統", "XR 宇宙探索課程"],
+        details: [
+          ["AI 學習小助理", "導入生成式 AI 作為個人化學習助教、閱讀理解引導員、英語口說陪伴員與科學探究助手。"],
+          ["AI 閱讀探究系統", "運用 NotebookLM、Gemini、AI 摘要、AI 心智圖與 AI Podcast 生成，培養多文本閱讀與批判思考。"],
+          ["XR 宇宙探索課程", "涵蓋 AI 星圖辨識、虛擬星空導覽、AI 生成宇宙故事與沉浸式太空任務。"]
+        ]
+      },
+      ethics: {
+        title: "AI 倫理方舟",
+        purpose: "培養負責任 AI 公民",
+        color: "#bc566d",
+        intro: "以「AI 可以很強，但人更重要」為核心，建立 AI 識讀、倫理 SEL 與共學守則。",
+        points: ["AI 識讀課程", "AI 倫理 SEL 課程", "AI 使用公約"],
+        details: [
+          ["AI 識讀課程", "辨識 AI 生成內容、查核假訊息、辨別深偽影像，並正確標注 AI 引用。"],
+          ["AI 倫理 SEL 課程", "討論 AI 與情感、AI 偏見、科技公平與環境影響，培養同理心與責任感。"],
+          ["AI 使用公約", "建立蘭潭版 AI 共學守則：不過度依賴 AI、尊重原創、保護隱私、標示協作內容。"]
+        ]
+      },
+      innovation: {
+        title: "AI 創新方舟",
+        purpose: "培養跨域問題解決能力",
+        color: "#4f8a43",
+        intro: "引導學生把 AI 用在真實問題上，串連天文、永續、國際教育與創意發明。",
+        points: ["AI × 天文探究", "AI × 永續環境", "AI × 國際教育", "AI × 創意發明"],
+        details: [
+          ["AI × 天文探究", "進行小行星軌跡分析、星空辨識、氣象觀測與光害研究。"],
+          ["AI × 永續環境", "使用校園生態辨識 AI、碳足跡觀察、植物辨識與生態數據紀錄守護地球。"],
+          ["AI × 國際教育", "透過 AI 翻譯與國際共學，推動天文交流、AI 雙語導覽與跨國 XR 共學。"],
+          ["AI × 創意發明", "用 AI 發明點子生成、產品設計、創意草圖、程式與感測器應用發展創新解方。"]
+        ]
+      },
+      humanity: {
+        title: "AI 人文方舟",
+        purpose: "培養 AI 無法取代的能力",
+        color: "#d18a1f",
+        intro: "科技愈進步，人文愈重要。保留真實體驗，發展創造力與 LEADERS 領導者課程。",
+        points: ["好奇心", "想像力", "關懷力", "表達力", "領導力", "真實體驗"],
+        details: [
+          ["星空下的真實學習", "保留夜間觀星、生態探索、戶外踏查與真人合作任務，讓孩子看見真實世界。"],
+          ["AI × 創造力課程", "透過 AI 繪本、動畫、音樂、影片製播與創意發明，將創意轉化為真實作品。"],
+          ["LEADERS 領導者課程", "培養溝通力、表達力、團隊合作、問題解決與同理領導。"]
+        ]
+      }
+    };
+
+    const leaders = [
+      ["Learning with AI", "善用 AI 進行自主學習與探究，建立個人化學習策略。", "#087f8c", "92%"],
+      ["AI Ethics", "具備 AI 倫理、資訊判讀、媒體識讀與數位責任感。", "#bc566d", "88%"],
+      ["New Problem Solving", "運用 AI 進行跨域問題解決與創新思維。", "#4f8a43", "90%"],
+      ["Teamwork & Empathy", "具備合作、同理心與人際溝通能力。", "#d18a1f", "86%"],
+      ["Astronomy & Creativity", "以天文教育與創造力培養對未來的想像力。", "#6b5aa8", "94%"],
+      ["Nature & Sustainability", "關注環境永續與真實世界議題，實踐公民責任。", "#2f7d59", "89%"]
+    ];
+
+    const courses = [
+      ["天文教育", "以蘭潭天文台與星象廳為核心，培養科學探究精神與宇宙想像力。"],
+      ["5G XR 數位共學", "運用沉浸式 XR 科技打造跨校、跨國的智慧學習場域。"],
+      ["AI 應用教學", "融入生成式 AI 工具，實踐以學生為主體的智慧教育。"],
+      ["閱讀素養", "以「閱遊星海・讀夢未來」推動多文本閱讀探究課程。"],
+      ["SEL 社會情緒學習", "同理心與情緒智能融入日常課程，培養完整人格。"],
+      ["永續環境教育", "蝴蝶復育與低碳校園實踐，深化環境公民意識。"],
+      ["媒體素養教育", "假訊息辨識與數位公民培育，強化批判思考。"],
+      ["國際教育", "天文國際交流與 AI 雙語導覽，拓展全球視野。"]
+    ];
+
+    const outcomes = [
+      ["student", "AI 自主學習力", "善用 AI 工具進行個人化探究學習，建立終身學習習慣。"],
+      ["student", "AI 倫理素養", "具備數位責任感與批判思考能力，成為負責任的 AI 公民。"],
+      ["student", "跨域探究能力", "整合科技、天文、人文與環境議題，進行問題解決。"],
+      ["student", "人際合作能力", "具備同理心與團隊溝通協作力。"],
+      ["student", "創造與表達能力", "將創意轉化為具體作品，展現個人特質。"],
+      ["student", "國際移動能力", "擁有全球視野與跨文化溝通力。"],
+      ["teacher", "AI 教學設計能力", "融合 AI 工具設計創新課程，提升教學品質。"],
+      ["teacher", "數據決策能力", "運用教育數據優化教學策略，實現精準教學。"],
+      ["teacher", "XR 共學能力", "操作 XR 科技打造沉浸式學習體驗。"],
+      ["teacher", "AI 教學創新能力", "持續探索 AI 在教育的應用潛力，引領教育創新。"],
+      ["school", "AI 未來人才培育基地", "打造嘉義市 AI 未來人才培育基地品牌定位。"],
+      ["school", "AI × 天文品牌課程", "發展 AI × 天文特色品牌課程，形塑蘭潭獨特教育 DNA。"],
+      ["school", "XR 智慧教育示範學校", "帶動嘉義市智慧教育革新。"],
+      ["school", "AI 閱讀探究基地", "推廣閱讀與科技融合。"],
+      ["school", "永續科技校園典範", "實踐環境公民責任。"]
+    ];
+
+    function renderArk(key) {
+      const ark = arks[key];
+      const main = document.querySelector("#arkMain");
+      const detail = document.querySelector("#arkDetail");
+      main.style.setProperty("--ark-color", ark.color);
+      main.innerHTML = `
+        <h3>${ark.title}</h3>
+        <p class="ark-purpose">${ark.purpose}</p>
+        <p>${ark.intro}</p>
+        <ul>${ark.points.map(point => `<li>${point}</li>`).join("")}</ul>
+      `;
+      detail.innerHTML = ark.details.map(item => `
+        <article class="detail-card">
+          <h4>${item[0]}</h4>
+          <p>${item[1]}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderLeader(index) {
+      const item = leaders[index];
+      const panel = document.querySelector("#leaderPanel");
+      panel.style.setProperty("--leader-color", item[2]);
+      panel.innerHTML = `
+        <div>
+          <h3>${item[0]}</h3>
+          <p>${item[1]}</p>
+        </div>
+        <div class="meter" aria-label="${item[0]} 能力能量">
+          <strong>能力航道啟動</strong>
+          <div class="bar" style="--value: ${item[3]}"><span></span></div>
+          <p>對應蘭潭 AI 人才圖像，作為課程設計與學習成果檢核的核心指標。</p>
+        </div>
+      `;
+      document.querySelectorAll(".letter").forEach((button, buttonIndex) => {
+        button.classList.toggle("active", buttonIndex === index);
+        button.style.setProperty("--leader-color", item[2]);
+      });
+    }
+
+    function renderCourses() {
+      document.querySelector("#courseGrid").innerHTML = courses.map((course, index) => `
+        <article class="course ${index === 0 ? "open" : ""}">
+          <button type="button" aria-expanded="${index === 0 ? "true" : "false"}">
+            <span>${course[0]}</span>
+            <span class="mark">${index === 0 ? "−" : "+"}</span>
+          </button>
+          <div class="course-body">${course[1]}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderOutcomes(filter = "all") {
+      const grid = document.querySelector("#outcomeGrid");
+      grid.innerHTML = outcomes
+        .filter(item => filter === "all" || item[0] === filter)
+        .map(item => `
+          <article class="outcome" data-kind="${item[0]}">
+            <strong>${item[1]}</strong>
+            <p>${item[2]}</p>
+          </article>
+        `).join("");
+    }
+
+    document.querySelectorAll(".tab").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+        button.classList.add("active");
+        renderArk(button.dataset.ark);
+      });
+    });
+
+    document.querySelectorAll(".letter").forEach(button => {
+      button.addEventListener("click", () => renderLeader(Number(button.dataset.leader)));
+    });
+
+    document.addEventListener("click", event => {
+      const courseButton = event.target.closest(".course button");
+      if (!courseButton) return;
+      const card = courseButton.closest(".course");
+      const open = card.classList.toggle("open");
+      courseButton.setAttribute("aria-expanded", String(open));
+      courseButton.querySelector(".mark").textContent = open ? "−" : "+";
+    });
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        renderOutcomes(button.dataset.filter);
+      });
+    });
+
+    const links = [...document.querySelectorAll(".nav-links a")];
+    const sections = links.map(link => document.querySelector(link.getAttribute("href")));
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        links.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
+      });
+    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+    sections.forEach(section => section && navObserver.observe(section));
+
+    const countObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting || entry.target.dataset.done) return;
+        entry.target.dataset.done = "true";
+        const target = Number(entry.target.dataset.count);
+        const start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - start) / 900, 1);
+          entry.target.textContent = Math.round(target * progress);
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: .35 });
+    document.querySelectorAll("[data-count]").forEach(item => countObserver.observe(item));
+
+    const canvas = document.querySelector("#starfield");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+
+    function resizeStars() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: Math.floor(rect.width * rect.height / 6200) }, () => ({
+        x: Math.random() * rect.width,
+        y: Math.random() * rect.height,
+        r: Math.random() * 1.7 + .35,
+        vx: (Math.random() - .5) * .12,
+        vy: (Math.random() - .5) * .12,
+        alpha: Math.random() * .55 + .25
+      }));
+    }
+
+    function drawStars() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      ctx.fillStyle = "#142633";
+      ctx.fillRect(0, 0, rect.width, rect.height);
+      for (const star of stars) {
+        star.x += star.vx;
+        star.y += star.vy;
+        if (star.x < 0 || star.x > rect.width) star.vx *= -1;
+        if (star.y < 0 || star.y > rect.height) star.vy *= -1;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255,255,255,${star.alpha})`;
+        ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (let i = 0; i < stars.length; i++) {
+        for (let j = i + 1; j < stars.length; j++) {
+          const a = stars[i];
+          const b = stars[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < 115) {
+            ctx.strokeStyle = `rgba(153,224,220,${(1 - distance / 115) * .18})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawStars);
+    }
+
+    renderArk("learning");
+    renderLeader(0);
+    renderCourses();
+    renderOutcomes();
+    resizeStars();
+    drawStars();
+    window.addEventListener("resize", resizeStars);
+  </script>
+</body>
+</html>
